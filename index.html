@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan, Kiara 🎉</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Section 1: Opening Greeting -->
+    <div class="section opening-section">
+        <div class="opening-content">
+            <h1 class="greeting-title">Happy Raksha Bandhan, Kiara</h1>
+            <p class="subtitle">Your bhai made you something special</p>
+            <p class="tagline">Ready?</p>
+            <button class="btn btn-primary" onclick="scrollToNextSection()">Open My Surprise 🎁</button>
+        </div>
+    </div>
+
+    <!-- Section 2: Music & Playlist -->
+    <div class="section music-section">
+        <div class="section-content">
+            <h2 class="section-title">For my behen, Kiara</h2>
+            <p class="section-subtitle">Our time in it. There is more than you think</p>
+            <p class="music-prompt">Click here, I made a playlist for you 🎵</p>
+            <button class="btn btn-primary" id="playlistBtn" onclick="togglePlaylist()">Take me in</button>
+            
+            <div id="playlist" class="playlist hidden">
+                <div class="song-item">
+                    <h3>🎵 Song 1: Ashiyan</h3>
+                    <p class="dedication">From Viraj</p>
+                    <p class="song-note">Add your music file here</p>
+                </div>
+                <div class="song-item">
+                    <h3>🎵 Song 2: Phoolo ka taaro ka</h3>
+                    <p class="dedication">The one we both know</p>
+                    <p class="song-note">Add your music file here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Our Story Photo -->
+    <div class="section photo-section">
+        <div class="section-content">
+            <h2 class="section-title">Our Story</h2>
+            <div class="polaroid-frame">
+                <img src="https://via.placeholder.com/400x300?text=Upload+Your+Memory" alt="Our moment">
+                <p class="photo-caption">The day our friendship became real</p>
+            </div>
+            <button class="btn btn-primary" onclick="scrollToNextSection()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Section 4: Sibling Quiz Game -->
+    <div class="section game-quiz-section">
+        <div class="section-content">
+            <h2 class="section-title">How well do we know each other, Kiara?</h2>
+            <p class="hint">There are no wrong answers here.</p>
+            
+            <div id="quizContainer">
+                <!-- Questions will be inserted here -->
+            </div>
+            
+            <div id="quizResult" class="hidden">
+                <p class="result-message">You know us so well! 🎉</p>
+                <button class="btn btn-primary" onclick="nextGameSection()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Memory Slideshow -->
+    <div class="section slideshow-section">
+        <div class="section-content">
+            <h2 class="section-title">Us, in little pieces</h2>
+            <div class="slideshow-container">
+                <div class="slide fade active">
+                    <img src="https://via.placeholder.com/400x300?text=First+Chat" alt="First chat">
+                    <p class="slide-caption">When we first started talking online</p>
+                </div>
+                <div class="slide fade">
+                    <img src="https://via.placeholder.com/400x300?text=Late+Night+Talks" alt="Late night chats">
+                    <p class="slide-caption">Those 3 AM conversations</p>
+                </div>
+                <div class="slide fade">
+                    <img src="https://via.placeholder.com/400x300?text=Random+Memes" alt="Meme moments">
+                    <p class="slide-caption">Sending each other random memes</p>
+                </div>
+                <div class="slide fade">
+                    <img src="https://via.placeholder.com/400x300?text=Silly+Moments" alt="Silly times">
+                    <p class="slide-caption">Our silly side comes out</p>
+                </div>
+                <div class="slide fade">
+                    <img src="https://via.placeholder.com/400x300?text=Inside+Jokes" alt="Inside jokes">
+                    <p class="slide-caption">Inside jokes only we get</p>
+                </div>
+                <div class="slide fade">
+                    <img src="https://via.placeholder.com/400x300?text=Us+Now" alt="Present day">
+                    <p class="slide-caption">And here we are, stronger than ever</p>
+                </div>
+            </div>
+            <div class="slide-controls">
+                <button class="btn btn-prev" onclick="changeSlide(-1)">❮</button>
+                <button class="btn btn-next" onclick="changeSlide(1)">❯</button>
+            </div>
+            <button class="btn btn-primary" onclick="scrollToNextSection()" style="margin-top: 20px;">Next surprise</button>
+        </div>
+    </div>
+
+    <!-- Section 6: Matching Rakhis Game -->
+    <div class="section game-matching-section">
+        <div class="section-content">
+            <h2 class="section-title">Find the matching rakhis</h2>
+            <p class="hint">Three pairs. Take your time. 🎉</p>
+            <div id="matchingGame" class="matching-cards">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+            <div id="matchingResult" class="hidden">
+                <p class="result-message">You did it!!</p>
+                <button class="btn btn-primary" onclick="nextGameSection()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 7: The Promise -->
+    <div class="section promise-section">
+        <div class="section-content">
+            <div class="promise-box">
+                <h2 class="promise-title">❤️ The Promise</h2>
+                <p class="promise-text">No matter how much we fight, no matter how annoying you are, I will always have your back.</p>
+                <button class="btn btn-primary" onclick="scrollToNextSection()">One last game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 8: Find Your Rakhi Game -->
+    <div class="section game-rakhi-section">
+        <div class="section-content">
+            <h2 class="section-title">One of these rakhis is yours</h2>
+            <p class="hint">Only one is the real one. Keep tapping.</p>
+            <div id="rakhiGame" class="rakhi-grid">
+                <!-- Rakhis will be generated by JavaScript -->
+            </div>
+            <div id="rakhiResult" class="hidden">
+                <p class="result-message">It was always yours 🎉</p>
+                <button class="btn btn-primary" onclick="scrollToNextSection()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 9: The Three Surprises -->
+    <div class="section surprises-section">
+        <div class="section-content">
+            <h2 class="section-title">Your Surprises 🎁</h2>
+            
+            <div class="gift-box" id="gift1" onclick="openGift(1)">
+                <div class="gift-wrapper">
+                    <p>🎁 Gift 1</p>
+                </div>
+                <div id="gift1-content" class="gift-content hidden">
+                    <h3>A little something from your bhai</h3>
+                    <p>One embarrassing memory that you are NOT allowed to delete. 😌</p>
+                </div>
+            </div>
+            
+            <div class="gift-box" id="gift2" onclick="openGift(2)">
+                <div class="gift-wrapper">
+                    <p>🎁 Gift 2</p>
+                </div>
+                <div id="gift2-content" class="gift-content hidden">
+                    <h3>Rakhi Surprise #2 unlocked</h3>
+                    <p>One free treat from me. No expiry, no arguments.</p>
+                </div>
+            </div>
+            
+            <div class="gift-box" id="gift3" onclick="openGift(3)">
+                <div class="gift-wrapper">
+                    <p>🎁 Gift 3</p>
+                </div>
+                <div id="gift3-content" class="gift-content hidden">
+                    <h3>Final Surprise unlocked</h3>
+                    <p>Officially certified: world's most annoying sibling, and one of my favourite people.</p>
+                    <p class="tap-prompt">Tap to open it</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 10: Closing Letter -->
+    <div class="section letter-section">
+        <div class="section-content">
+            <div class="letter-box">
+                <p class="greeting">Dear Kiara,</p>
+                <p class="letter-line">I'm not great at saying this out loud.</p>
+                <p class="letter-line">But I got really lucky with you as my sibling.</p>
+                <p class="letter-line">We've grown up together, we've changed, we've found ourselves in this friendship.</p>
+                <p class="letter-line">And through every bit of it, you stayed by my side.</p>
+                <p class="letter-line">So here's your reminder: you'll always have me.</p>
+                <h2 class="closing-line">Happy Raksha Bandhan, Kiara 🎉</h2>
+                <button class="btn btn-primary" onclick="location.reload()">Watch it again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
